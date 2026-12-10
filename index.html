@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funções sintáticas</title>
+<meta name="claude:search" content="Aplicação de estudo das funções sintáticas do português para alunos do 3.º ciclo, com fichas teóricas, testes de identificação, exercícios de escolha múltipla com explicação e análise de frases por constituintes. Parece um caderno de gramática interativo com frases sublinhadas a cores. Também conhecida como análise sintática, gramática, treino de funções sintáticas.">
+<meta name="theme-color" content="#2f5bea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Funções sintáticas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caderno de gramática claro, paciente, rigoroso; fala com alunos de 12-15 anos.
+   IDEA: a frase analisada no quadro, com cada constituinte sublinhado a cor e etiquetado.
+   PICTURE: uma frase grande, desmontada em constituintes com parênteses coloridos.
+   COLOUR and TYPE: papel branco, tinta quase preta, cobalto dominante, coral de destaque; Literata + Inter.
+   LAYOUT: barra de separadores; cada vista é uma coluna de trabalho; fichas em grelha que empilha no telemóvel. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151c);--ink:light-dark(#171a22,#eceef3);--mute:light-dark(#5a6170,#a3aab8);--line:light-dark(#e3e6ec,#2a303c);--panel:light-dark(#f3f5f9,#1a1f29);--blue:light-dark(#2f5bea,#7d9bff);--coral:light-dark(#d9432a,#ff8a72);--ok:light-dark(#1e7a46,#5fd197);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.muted{color:var(--mute)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:Literata,serif;font-weight:700;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--blue);position:relative}
+.brand i::after{content:"";position:absolute;left:4px;right:4px;bottom:5px;height:3px;background:#fff;border-radius:2px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;text-decoration:none;color:var(--mute);padding:10px 14px;border-radius:10px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--panel);color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><i></i>Funções sintáticas</div>
+  <nav class="tabs" aria-label="Secções">
+    <a href="#inicio">Início</a><a href="#aprender">Aprender</a><a href="#treinar">Treinar</a><a href="#analisar">Analisar frases</a><a href="#progresso">Progresso</a><a href="#instalar">Instalar</a>
+  </nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{background:var(--panel)}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.board{margin:28px 0 8px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:0 18px 40px -28px rgba(20,30,60,.45)}
+.sent{display:flex;flex-wrap:wrap;gap:14px 10px;align-items:flex-start;font-family:Literata,serif;font-size:clamp(20px,3vw,32px)}
+.cons{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cons b{font-weight:600;padding:0 2px 6px;border-bottom:4px solid var(--c);white-space:nowrap}
+.cons small{font:600 12px/1.2 Inter,sans-serif;color:var(--c);text-align:center;max-width:12ch}
+.pdbar{margin-top:14px;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.pdbar span{display:inline-block;height:6px;border-radius:3px;background:var(--mute);opacity:.35}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta a{text-decoration:none}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.lv{border:1px solid var(--line);border-radius:14px;padding:18px}
+.lv h3{font-size:18px}.lv ul{margin:6px 0 0;padding-left:18px}
+.lv li a{color:inherit}
+</style>
+<main>
+<section class="view" id="v-inicio">
+  <div class="band hero"><div class="wrap">
+    <h1>Descobre a função de cada parte da frase</h1>
+    <p class="muted" style="max-width:62ch;margin:0">Fichas, testes e exercícios para dominar as funções sintáticas do 7.º ao 9.º ano, com a terminologia do Dicionário Terminológico.</p>
+    <div class="board" aria-label="Exemplo de frase analisada">
+      <div class="sent" id="heroSent">
+        <div class="cons" style="--c:#2f5bea"><b>O professor</b><small>sujeito</small></div>
+        <div class="cons" style="--c:#7a8394"><b>explicou</b><small>verbo</small></div>
+        <div class="cons" style="--c:#e4572e"><b>a matéria</b><small>complemento direto</small></div>
+        <div class="cons" style="--c:#d39200"><b>aos alunos</b><small>complemento indireto</small></div>
+        <div class="cons" style="--c:#8d6e63"><b>com paciência.</b><small>modificador do grupo verbal</small></div>
+      </div>
+      <div class="pdbar"><span style="width:90px"></span>sujeito <span style="flex:1;min-width:60px"></span>predicado (grupo verbal)</div>
+    </div>
+    <div class="cta"><a class="pri" href="#aprender" style="padding:12px 18px;border-radius:10px;color:#fff">Começar pelas fichas</a><a href="#treinar" style="padding:12px 18px;border-radius:10px;border:1px solid var(--line);color:inherit">Ir treinar</a></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Três níveis de análise</h2>
+    <p class="muted" style="max-width:66ch">Uma função sintática é o papel que um constituinte desempenha dentro de uma unidade maior. Primeiro olha para a frase inteira; depois para dentro do grupo verbal; por fim, para dentro do grupo nominal ou adjetival.</p>
+    <div class="levels" id="levels"></div>
+  </div></div>
+</section>
+
+<style>
+.learn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.side h4{margin:14px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.side button{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--c);border-radius:0 8px 8px 0;margin:2px 0;padding:8px 12px;background:transparent}
+.side button[aria-pressed=true]{background:var(--panel);font-weight:600}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);border-top:8px solid var(--c)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--panel);color:var(--mute)}
+.def{font-size:18px;max-width:68ch}
+.card h3{margin-top:22px}
+.card ol,.card ul{padding-left:20px;max-width:70ch}.card li{margin:6px 0}
+.exs{display:grid;gap:8px;margin-top:8px}
+.ex{font-family:Literata,serif;font-size:18px;background:var(--panel);border-radius:10px;padding:10px 14px}
+mark.t{background:transparent;color:inherit;border-bottom:3px solid var(--c,var(--blue));padding:0 1px;font-weight:600}
+.trap{border-left:4px solid var(--coral);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;max-width:72ch}
+@media(max-width:820px){.learn{grid-template-columns:1fr}.side{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto}.side h4{display:none}.side button{flex:none;width:auto;border-left:0;border-bottom:4px solid var(--c);border-radius:8px 8px 0 0}}
+</style>
+<section class="view" id="v-aprender"><div class="band"><div class="wrap learn">
+  <aside class="side" id="side" aria-label="Funções"></aside>
+  <article id="card"></article>
+</div></div></section>
+
+<style>
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:14px 0 22px}
+.filters label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px;max-width:100%}
+.qbox{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);max-width:860px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
+.meter{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:18px}.meter i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qs{font-family:Literata,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.35;margin:4px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opts button{text-align:left;padding:12px 16px;border-width:2px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--panel)}
+.fb strong{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.big{font-family:Literata,serif;font-size:clamp(48px,8vw,72px);line-height:1}
+</style>
+<section class="view" id="v-treinar"><div class="band"><div class="wrap">
+  <h2>Treinar</h2>
+  <p class="muted" style="max-width:64ch;margin:0">Identifica a função do constituinte sublinhado. Cada ronda tem 10 perguntas; depois de responder, lê sempre a explicação.</p>
+  <div class="filters">
+    <label>Ano / nível<select id="fYear"></select></label>
+    <label>Função<select id="fFn"></select></label>
+    <button class="pri" id="start">Nova ronda</button>
+    <button id="revErr">Rever os meus erros</button>
+  </div>
+  <div id="quiz"></div>
+</div></div></section>
+
+<style>
+.an .sent{font-size:clamp(19px,2.6vw,26px);gap:16px 12px;margin:10px 0 6px}
+.an .cons select{font-size:14px;min-height:40px;padding:6px 8px;max-width:190px}
+.an .cons.ok b{border-color:var(--ok)}.an .cons.no b{border-color:var(--bad)}
+.an .cons.fixed b{border-color:#7a8394}
+.an .cons .sol{font:600 12px/1.2 Inter,sans-serif;text-align:center;max-width:16ch}
+.an .cons.no .sol{color:var(--bad)}.an .cons.ok .sol{color:var(--ok)}
+.note{font-size:15px;color:var(--mute);max-width:70ch}
+</style>
+<section class="view" id="v-analisar"><div class="band"><div class="wrap">
+  <h2>Analisar frases</h2>
+  <p class="muted" style="max-width:66ch;margin:0">A frase já está dividida em constituintes. Escolhe a função de cada um (o verbo está identificado). Funções ao nível da frase e internas ao grupo verbal.</p>
+  <div class="qbox an" style="margin-top:20px" id="anBox"></div>
+</div></div></section>
+
+<style>
+.stats{display:grid;gap:10px;max-width:760px;margin-top:16px}
+.st{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.st .bar{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}.st .bar i{display:block;height:100%;background:var(--c)}
+.st span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr) 5em}.st .bar{grid-column:1/-1;grid-row:2}}
+.steps{max-width:70ch;padding-left:20px}.steps li{margin:8px 0}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot a{color:inherit}
+</style>
+<section class="view" id="v-progresso"><div class="band"><div class="wrap">
+  <h2>O meu progresso</h2>
+  <p class="muted" style="max-width:64ch;margin:0" id="pSum">Fica guardado apenas neste dispositivo e neste navegador.</p>
+  <div class="stats" id="stats"></div>
+  <div class="row"><button id="reset">Apagar progresso</button></div>
+</div></div></section>
+
+<section class="view" id="v-instalar"><div class="band"><div class="wrap">
+  <h2>Instalar no computador ou no tablet</h2>
+  <p class="muted" style="max-width:66ch">A app abre num navegador e pode ficar com um ícone próprio, como qualquer outra aplicação.</p>
+  <h3>iPad (Safari)</h3>
+  <ol class="steps"><li>Abre a ligação da app no Safari.</li><li>Toca em <b>Partilhar</b> (quadrado com seta para cima).</li><li>Escolhe <b>Adicionar ao ecrã principal</b> e confirma.</li></ol>
+  <h3>Tablet Android (Chrome)</h3>
+  <ol class="steps"><li>Abre a ligação no Chrome.</li><li>Toca no menu <b>⋮</b>.</li><li>Escolhe <b>Adicionar ao ecrã principal</b> (ou <b>Instalar app</b>).</li></ol>
+  <h3>Computador (Chrome ou Edge)</h3>
+  <ol class="steps"><li>Abre a ligação.</li><li>No menu do navegador, procura <b>Transmitir, guardar e partilhar → Instalar página como app</b> (Chrome) ou <b>Aplicações → Instalar este site como aplicação</b> (Edge).</li><li>A app passa a ter atalho no ambiente de trabalho.</li></ol>
+  <p class="note">Sem internet: o professor pode distribuir o ficheiro <b>.html</b> da app; aberto num navegador, funciona sem ligação. O progresso fica guardado no próprio dispositivo.</p>
+</div></div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  Terminologia: <a href="https://area.dge.mec.pt/GramaTICa/DT_2008.pdf">Dicionário Terminológico</a> (DGE, 2008). Progressão: Aprendizagens Essenciais de Português, 7.º, 8.º e 9.º anos (DGE, março de 2026). Os exemplos foram escolhidos para evitar casos em que as gramáticas divergem.
+</div></footer>
+
+<script>
+{
+const C={suj:'#2f5bea',pred:'#5b6bd6',voc:'#8a4fff',modf:'#6b7280',cd:'#e4572e',ci:'#d39200',cobl:'#c2185b',cag:'#0e9f8e',ps:'#2a9d55',pcd:'#5aa02c',mgv:'#8d6e63',mnr:'#1f8fd1',mna:'#0b5e8e',cn:'#b5179e',cadj:'#7b2cbf'};
+const LV={frase:'Ao nível da frase',gv:'Internas ao grupo verbal',gn:'Internas ao grupo nominal',gadj:'Interna ao grupo adjetival'};
+const YR={base:'Base — a consolidar no 3.º ciclo',a7:'7.º ano',a8:'8.º ano',a9:'9.º ano',apr:'Aprofundamento'};
+const F=[
+{id:'suj',n:'Sujeito',lv:'frase',y:'base',d:'Constituinte com o qual o verbo concorda em pessoa e número. Pode ser um grupo nominal, um pronome ou uma oração.',t:['Concordância: se mudares o sujeito para o plural (ou singular), o verbo também muda.','Substitui por ele, ela, eles ou elas: «Eles vivem no Alentejo».','Pergunta «Quem é que…?» ou «O que é que…?» antes do predicado.','Destaca com «É/São… que…»: «São os meus avós que vivem no Alentejo».'],e:['{Os meus avós} vivem no Alentejo.','{O Rui e a Marta} organizaram a festa. (sujeito composto)','Ontem chegaram {as encomendas}. (sujeito depois do verbo)','{Ler} faz bem. (oração com função de sujeito)'],k:['Sujeito nulo subentendido: não está escrito, mas recupera-se pela terminação do verbo ou pelo contexto. «Fomos à praia» → nós.','Sujeito nulo indeterminado: não se sabe ou não interessa quem pratica a ação. «Dizem que vai chover.» «Vive-se bem aqui.»','Sujeito nulo expletivo: verbos impessoais, sem sujeito possível. «Choveu.» «Há muitas pessoas.» «Faz frio.»','O sujeito pode vir depois do verbo: «Faltam três alunos». O verbo concorda com «três alunos».','Com «haver» no sentido de «existir», o constituinte a seguir NÃO é sujeito: «Há muitas pessoas» (o verbo não vai para o plural). É complemento direto.']},
+{id:'pred',n:'Predicado',lv:'frase',y:'base',d:'Função desempenhada pelo grupo verbal: o verbo e tudo o que dele depende (complementos, predicativos e modificadores do grupo verbal).',t:['Encontra o verbo principal.','Junta-lhe os complementos, predicativos e modificadores do grupo verbal.','Ficam de fora o sujeito, o vocativo e o modificador de frase.'],e:['Os meus avós {vivem no Alentejo há muitos anos}.','A Ana {está cansada}.','Felizmente, ninguém {se magoou}.'],k:['O predicado não é só o verbo: em «A Inês leu o livro», o predicado é «leu o livro».','O vocativo e o modificador de frase não pertencem ao predicado.']},
+{id:'voc',n:'Vocativo',lv:'frase',y:'base',d:'Constituinte usado para chamar ou interpelar o interlocutor. Está sempre separado por vírgula(s).',t:['Indica a quem se fala.','Pode ser retirado sem a frase ficar incompleta.','Aparece no início, no meio ou no fim, entre vírgulas.'],e:['{Tiago}, fecha a janela, por favor.','Não te esqueças do casaco, {mãe}.','Obrigado, {professora}, pela ajuda.'],k:['Não confundir com o sujeito: em «A mãe não se esqueceu do casaco», «a mãe» é sujeito (o verbo concorda com ela e não há vírgula).','Nas frases imperativas, o vocativo é frequente, mas o sujeito costuma ser nulo: «Tiago, fecha a janela» → sujeito nulo subentendido (tu).']},
+{id:'modf',n:'Modificador (de frase)',lv:'frase',y:'a9',d:'Constituinte que não é selecionado pelo verbo e incide sobre a frase inteira, muitas vezes exprimindo a opinião ou a atitude do falante sobre o que é dito.',t:['Pode ser retirado sem que a frase fique incompleta.','Normalmente está isolado por vírgula(s).','Avalia ou comenta toda a afirmação: «Infelizmente, o jogo foi adiado» = «É uma pena que o jogo tenha sido adiado».'],e:['{Infelizmente}, o jogo foi adiado.','{Sinceramente}, não gostei do final do livro.','{Felizmente}, ninguém se magoou.'],k:['O mesmo advérbio pode ter funções diferentes. «Sinceramente, não gostei» (modificador de frase: opinião do falante) / «Respondeu sinceramente» (modificador do grupo verbal: modo de responder).']},
+{id:'cd',n:'Complemento direto',lv:'gv',y:'base',d:'Constituinte selecionado pelo verbo, em regra sem preposição, que completa o seu sentido.',t:['Substitui pelo pronome o, a, os, as (ou lo, la, no, na…): «A Inês leu-o».','Passa a frase para a passiva: o complemento direto torna-se sujeito. «O livro foi lido pela Inês».','Pergunta «O quê?» ou «Quem?» a seguir ao verbo (só como apoio).'],e:['A Inês leu {o livro} num só dia.','O professor explicou {a matéria} aos alunos.','Encontrei-{os} no centro comercial.','Ele disse {que chegava tarde}. → Ele disse-o.'],k:['«Há muitas pessoas na praia»: «muitas pessoas» é complemento direto (→ «Há-as»), não sujeito.','Uma oração também pode ser complemento direto: «Disse que vinha» → «Disse-o».']},
+{id:'ci',n:'Complemento indireto',lv:'gv',y:'base',d:'Constituinte selecionado pelo verbo, introduzido pela preposição «a» (por vezes «para»), que indica normalmente o destinatário ou beneficiário.',t:['Substitui por lhe ou lhes: «Ofereci-lhe um livro».','Costuma referir uma pessoa (ou entidade) que recebe algo ou a quem algo se dirige.'],e:['Ofereci um livro {à Sara}.','O treinador telefonou {aos jogadores}.','Esta mochila pertence {ao Tiago}.','A Marta deu-{lhe} um conselho.'],k:['«Os turistas foram a Sintra»: «a Sintra» NÃO é complemento indireto, porque não se diz «*foram-lhe». É complemento oblíquo.','«Gosto da Maria»: «da Maria» é complemento oblíquo (gosto dela, nunca «*gosto-lhe»).']},
+{id:'cobl',n:'Complemento oblíquo',lv:'gv',y:'a8',d:'Constituinte selecionado pelo verbo que não é complemento direto nem indireto. Em regra é um grupo preposicional (não substituível por lhe) ou um grupo adverbial.',t:['Retira-o: a frase fica incompleta ou muda de sentido. «*A minha família mora.»','Não pode ser substituído por o/a nem por lhe/lhes.','Muitas vezes a preposição é exigida pelo verbo: gostar de, precisar de, concordar com, pensar em, ir a/para.'],e:['Gosto muito {de música clássica}.','A minha família mora {em Oeiras}.','Pus as chaves {em cima da mesa}.','O Duarte portou-se {mal} na visita de estudo.'],k:['Compara: «Moro em Oeiras» (oblíquo: morar exige um lugar) / «Estudo em Oeiras» (modificador do grupo verbal: estudar não exige lugar).','Um verbo pode ter complemento direto e oblíquo ao mesmo tempo: «Pus as chaves (CD) na mesa (CO)».']},
+{id:'cag',n:'Complemento agente da passiva',lv:'gv',y:'base',d:'Constituinte introduzido pela preposição «por» (pelo, pela…) numa frase passiva, que indica quem pratica a ação.',t:['Confirma que a frase é passiva (ser + particípio passado).','Passa para a ativa: o agente da passiva torna-se sujeito. «Os engenheiros construíram a ponte».'],e:['A ponte foi construída {por engenheiros portugueses}.','O golo foi marcado {pelo capitão}.'],k:['Nem tudo o que começa por «por» é agente: «A carta foi enviada por correio» — o correio não pratica a ação; é modificador do grupo verbal (meio).']},
+{id:'ps',n:'Predicativo do sujeito',lv:'gv',y:'base',d:'Constituinte selecionado por um verbo copulativo (ser, estar, ficar, parecer, permanecer, continuar, tornar-se, andar com o sentido de estar) que atribui uma característica ou estado ao sujeito.',t:['Verifica se o verbo é copulativo.','Concorda em regra com o sujeito em género e número: «A Ana está cansada / Os rapazes estão cansados».','Substitui pelo pronome invariável «o»: «A Ana está-o».'],e:['A Ana está {cansada}.','Os campos ficaram {verdes} depois da chuva.','O meu irmão é {professor de Educação Física}.','O Pedro tornou-se {um excelente atleta}.'],k:['Não confundir com complemento direto: com verbos copulativos não há passiva («*Cansada foi estada pela Ana»).','O pronome que o substitui é sempre «o», mesmo com sujeito feminino: «A Ana está-o», nunca «*está-a».']},
+{id:'pcd',n:'Predicativo do complemento direto',lv:'gv',y:'apr',d:'Constituinte selecionado pelo verbo que atribui uma característica ao complemento direto. Surge com verbos como considerar, achar, julgar, eleger, nomear, tornar e deixar.',t:['Identifica primeiro o complemento direto.','Substitui o complemento direto por o/a: o predicativo mantém-se. «Elegeram-na delegada de turma».','Paráfrase: «Considero o filme divertido» ≈ «Considero que o filme é divertido».'],e:['Os alunos elegeram a Rita {delegada de turma}.','Todos consideram o filme {muito divertido}.','A notícia deixou os pais {preocupados}.'],k:['Compara: «Comprei um carro novo» (novo modifica o nome dentro do grupo nominal; «comprei-o» substitui tudo) / «Acho o carro novo» com o sentido de «acho que o carro é novo» → «Acho-o novo» (predicativo do CD).']},
+{id:'mgv',n:'Modificador do grupo verbal',lv:'gv',y:'a7',d:'Constituinte não selecionado pelo verbo que acrescenta informação sobre a situação: tempo, lugar, modo, causa, finalidade, meio, instrumento, companhia.',t:['Retira-o: a frase continua completa e o sentido do verbo mantém-se.','Pode ser um grupo adverbial, um grupo preposicional, um grupo nominal («todos os dias») ou uma oração.'],e:['Os alunos estudaram {na biblioteca}.','A Joana correu {depressa}.','Abri a lata {com uma faca}.','O avô levanta-se {às sete horas}.'],k:['Lugar nem sempre é modificador: depende do verbo. «Moro em Oeiras» (oblíquo) / «Estudo em Oeiras» (modificador).','«O aluno respondeu sinceramente» (modificador do grupo verbal) ≠ «Sinceramente, não gostei» (modificador de frase).']},
+{id:'mnr',n:'Modificador do nome restritivo',lv:'gn',y:'a7',d:'Constituinte não selecionado pelo nome que restringe o seu sentido, delimitando a que entidade(s) nos referimos. Não é separado por vírgulas.',t:['Retira-o: a frase continua gramatical, mas a referência fica mais vaga.','Pode ser um adjetivo, um grupo preposicional ou uma oração relativa restritiva.','Não tem vírgulas.'],e:['Comprei uma bicicleta {vermelha}.','Vivo numa casa {de madeira}.','A rapariga {de olhos verdes} é a minha prima.','Os alunos {que fizeram o trabalho} tiveram boa nota.'],k:['«Os alunos que fizeram o trabalho tiveram boa nota» → só alguns alunos (restritivo). Com vírgulas, «Os alunos, que fizeram o trabalho, tiveram boa nota» → todos (apositivo).']},
+{id:'mna',n:'Modificador do nome apositivo',lv:'gn',y:'a7',d:'Constituinte que acrescenta informação sobre o nome sem restringir a sua referência. Está separado por vírgulas (ou travessões, parênteses).',t:['Está entre vírgulas.','Retira-o: sabemos exatamente da mesma entidade.','Pode ser um grupo nominal, um grupo adjetival ou uma oração relativa explicativa.'],e:['Lisboa, {a capital de Portugal}, fica junto ao Tejo.','O meu pai, {que é médico}, trabalha à noite.','Luís de Camões, {autor de Os Lusíadas}, viveu no século XVI.'],k:['Não confundir com vocativo: o apositivo acompanha um nome da frase; o vocativo chama o interlocutor.']},
+{id:'cn',n:'Complemento do nome',lv:'gn',y:'apr',d:'Constituinte selecionado por um nome, que completa o seu sentido. É frequente com nomes derivados de verbos ou adjetivos (construção, destruição, descoberta, medo, vontade).',t:['Relaciona o nome com o verbo de que deriva: «a construção da ponte» ← «construir a ponte».','Normalmente é um grupo preposicional começado por «de».'],e:['A construção {da ponte} demorou três anos.','O medo {do escuro} é comum nas crianças.','A vontade {de viajar} cresceu com a idade.'],k:['Compara: «a construção da ponte» (complemento do nome: o que é construído) / «uma casa de madeira» (modificador restritivo: casa não exige complemento).']},
+{id:'cadj',n:'Complemento do adjetivo',lv:'gadj',y:'apr',d:'Constituinte selecionado por um adjetivo, que completa o seu sentido. Normalmente é um grupo preposicional.',t:['Encontra o adjetivo e pergunta se ele «pede» um complemento: orgulhoso de, cheio de, capaz de, apto para.','O complemento do adjetivo está dentro do grupo adjetival, que por sua vez pode ser predicativo.'],e:['O pai está orgulhoso {da filha}.','Este copo está cheio {de sumo}.','Ela é capaz {de resolver o problema}.','Ele está apto {para o cargo}.'],k:['Em «O pai está orgulhoso da filha», «orgulhoso da filha» é predicativo do sujeito; dentro dele, «da filha» é complemento do adjetivo.']}
+];
+const FM=Object.fromEntries(F.map(f=>[f.id,f]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl=(s,c)=>esc(s).replace(/\{(.+?)\}/g,(m,x)=>`<mark class="t" style="--c:${c}">${x}</mark>`);
+
+/* Exercícios: s = frase com {alvo}; a = resposta; e = explicação. Tipo q: pergunta com opções próprias. */
+const Q=[
+{s:'{Os meus avós} vivem no Alentejo.',a:'suj',e:'O verbo concorda com este constituinte: «Eles vivem…». Se passares para o singular, o verbo muda: «O meu avô vive…».'},
+{s:'Ontem chegaram {as encomendas}.',a:'suj',e:'Sujeito depois do verbo. O verbo «chegaram» está no plural por concordar com «as encomendas» → «Elas chegaram».'},
+{s:'{O Rui e a Marta} organizaram a festa.',a:'suj',e:'Sujeito composto (dois núcleos). Substitui-se por «eles».'},
+{s:'Faltam {três alunos} à aula.',a:'suj',e:'O verbo concorda com «três alunos» (faltam / falta um aluno). É sujeito colocado depois do verbo.'},
+{s:'A Inês leu {o livro} num só dia.',a:'cd',e:'Substitui-se por «o»: «A Inês leu-o». Na passiva torna-se sujeito: «O livro foi lido pela Inês».'},
+{s:'Há {muitas pessoas} na praia.',a:'cd',e:'«Haver» com o sentido de «existir» é impessoal: o verbo não concorda («há», nunca «hão»). O constituinte substitui-se por «as»: «Há-as». É complemento direto; o sujeito é nulo expletivo.'},
+{s:'O professor explicou {a matéria} aos alunos.',a:'cd',e:'«O professor explicou-a aos alunos.» Sem preposição, selecionado pelo verbo.'},
+{s:'Ele disse {que chegava tarde}.',a:'cd',e:'Uma oração também pode ser complemento direto: «Ele disse-o».'},
+{s:'Encontrei-{os} no centro comercial.',a:'cd',e:'«os» é a forma do pronome pessoal para complemento direto.'},
+{s:'Ofereci um livro {à Sara}.',a:'ci',e:'Substitui-se por «lhe»: «Ofereci-lhe um livro». Indica o destinatário.'},
+{s:'O treinador telefonou {aos jogadores}.',a:'ci',e:'«O treinador telefonou-lhes.»'},
+{s:'Esta mochila pertence {ao Tiago}.',a:'ci',e:'«Esta mochila pertence-lhe.» Selecionado pelo verbo e substituível por «lhe».'},
+{s:'A Marta deu-{lhe} um conselho.',a:'ci',e:'«lhe» é a forma do pronome pessoal para complemento indireto.'},
+{s:'Os alunos obedeceram {ao professor}.',a:'ci',e:'«Os alunos obedeceram-lhe.»'},
+{s:'Gosto muito {de música clássica}.',a:'cobl',e:'«Gostar» exige a preposição «de». Não se pode dizer «*gosto-lhe»: diz-se «gosto dela». Logo, não é indireto.'},
+{s:'A minha família mora {em Oeiras}.',a:'cobl',e:'«Morar» exige a indicação de um lugar: «*A minha família mora» fica incompleto.'},
+{s:'Pus as chaves {em cima da mesa}.',a:'cobl',e:'«Pôr» exige o que se põe (CD) e onde se põe (oblíquo).'},
+{s:'Os turistas foram {a Sintra}.',a:'cobl',e:'Apesar da preposição «a», não se substitui por «lhe» («*foram-lhe»). É complemento oblíquo.'},
+{s:'A Leonor precisa {de ajuda}.',a:'cobl',e:'«Precisar» exige a preposição «de»: «*A Leonor precisa» fica incompleto.'},
+{s:'O Duarte portou-se {mal} na visita de estudo.',a:'cobl',e:'«Portar-se» exige a indicação do modo (bem, mal…). É um complemento oblíquo realizado por um advérbio.'},
+{s:'O João concordou {com a proposta}.',a:'cobl',e:'«Concordar» seleciona a preposição «com».'},
+{s:'A ponte foi construída {por engenheiros portugueses}.',a:'cag',e:'Frase passiva. Na ativa: «Engenheiros portugueses construíram a ponte» → torna-se sujeito.'},
+{s:'O golo foi marcado {pelo capitão}.',a:'cag',e:'Na ativa: «O capitão marcou o golo».'},
+{s:'A carta foi enviada {por correio}.',a:'mgv',e:'Apesar de a frase ser passiva, «o correio» não pratica a ação: indica o meio. É modificador do grupo verbal.'},
+{s:'A Ana está {cansada}.',a:'ps',e:'«Estar» é copulativo. O constituinte atribui um estado ao sujeito e substitui-se por «o»: «A Ana está-o».'},
+{s:'Os campos ficaram {verdes} depois da chuva.',a:'ps',e:'«Ficar» é copulativo; «verdes» concorda com «os campos».'},
+{s:'O meu irmão é {professor de Educação Física}.',a:'ps',e:'Com o verbo copulativo «ser», atribui uma característica ao sujeito.'},
+{s:'Aquele cão parece {assustado}.',a:'ps',e:'«Parecer» é copulativo.'},
+{s:'O Pedro tornou-se {um excelente atleta}.',a:'ps',e:'«Tornar-se» é copulativo. Não é complemento direto: não há passiva possível.'},
+{s:'Os alunos elegeram a Rita {delegada de turma}.',a:'pcd',e:'«a Rita» é CD («elegeram-na»); «delegada de turma» atribui-lhe uma característica e mantém-se: «elegeram-na delegada de turma».'},
+{s:'Todos consideram o filme {muito divertido}.',a:'pcd',e:'«Consideram-no muito divertido» ≈ «consideram que o filme é muito divertido».'},
+{s:'A notícia deixou os pais {preocupados}.',a:'pcd',e:'«A notícia deixou-os preocupados»: o predicativo concorda com o CD.'},
+{s:'Os alunos estudaram {na biblioteca}.',a:'mgv',e:'«Estudar» não exige lugar: «Os alunos estudaram» é completa. Compara com «moram em Oeiras» (oblíquo).'},
+{s:'A Joana correu {depressa}.',a:'mgv',e:'Indica o modo e pode ser retirado sem a frase ficar incompleta.'},
+{s:'Fomos ao cinema {ontem}.',a:'mgv',e:'Indica o tempo; não é exigido pelo verbo.'},
+{s:'Abri a lata {com uma faca}.',a:'mgv',e:'Indica o instrumento; não é selecionado pelo verbo.'},
+{s:'O avô levanta-se {às sete horas}.',a:'mgv',e:'Indica o tempo; a frase «O avô levanta-se» é completa.'},
+{s:'O aluno respondeu {sinceramente} à pergunta.',a:'mgv',e:'Diz como o aluno respondeu: modifica o grupo verbal. Compara com «Sinceramente, não gostei» (modificador de frase).'},
+{s:'{Infelizmente}, o jogo foi adiado.',a:'modf',e:'Exprime a avaliação do falante sobre toda a frase: «É uma pena que o jogo tenha sido adiado».'},
+{s:'{Sinceramente}, não gostei do final do livro.',a:'modf',e:'Comenta toda a afirmação, em nome de quem fala; está isolado por vírgula.'},
+{s:'{Felizmente}, ninguém se magoou.',a:'modf',e:'Avaliação do falante sobre o facto descrito na frase.'},
+{s:'{Tiago}, fecha a janela, por favor.',a:'voc',e:'Chama o interlocutor e está separado por vírgula. O sujeito de «fecha» é nulo subentendido (tu).'},
+{s:'Não te esqueças do casaco, {mãe}.',a:'voc',e:'Interpela a pessoa a quem se fala.'},
+{s:'{A mãe} não se esqueceu do casaco.',a:'suj',e:'Sem vírgula e com o verbo a concordar: «Ela não se esqueceu». É sujeito, não vocativo.'},
+{s:'Comprei uma bicicleta {vermelha}.',a:'mnr',e:'Adjetivo dentro do grupo nominal que restringe «bicicleta» (não uma qualquer, uma vermelha).'},
+{s:'Os alunos {que fizeram o trabalho} tiveram boa nota.',a:'mnr',e:'Oração relativa restritiva, sem vírgulas: só os alunos que fizeram o trabalho.'},
+{s:'Vivo numa casa {de madeira}.',a:'mnr',e:'Grupo preposicional que restringe «casa»; o nome «casa» não exige este complemento.'},
+{s:'A rapariga {de olhos verdes} é a minha prima.',a:'mnr',e:'Identifica de que rapariga se trata; não tem vírgulas.'},
+{s:'Lisboa, {a capital de Portugal}, fica junto ao Tejo.',a:'mna',e:'Entre vírgulas, acrescenta informação sobre «Lisboa» sem a restringir.'},
+{s:'O meu pai, {que é médico}, trabalha à noite.',a:'mna',e:'Oração relativa explicativa, entre vírgulas.'},
+{s:'Luís de Camões, {autor de Os Lusíadas}, viveu no século XVI.',a:'mna',e:'Grupo nominal entre vírgulas que caracteriza «Luís de Camões».'},
+{s:'A construção {da ponte} demorou três anos.',a:'cn',e:'«construção» deriva de «construir»: «construir a ponte». O nome seleciona este complemento.'},
+{s:'O medo {do escuro} é comum nas crianças.',a:'cn',e:'«medo» pede um complemento (medo de quê?): é selecionado pelo nome.'},
+{s:'A vontade {de viajar} cresceu com a idade.',a:'cn',e:'«vontade» seleciona um complemento: vontade de quê?'},
+{s:'O pai está orgulhoso {da filha}.',a:'cadj',e:'O adjetivo «orgulhoso» seleciona «de…». O grupo «orgulhoso da filha» é predicativo do sujeito; «da filha» é complemento do adjetivo.'},
+{s:'Este copo está cheio {de sumo}.',a:'cadj',e:'«cheio» pede um complemento: cheio de quê?'},
+{s:'Ela é capaz {de resolver o problema}.',a:'cadj',e:'«capaz» seleciona um complemento com «de».'},
+{s:'Ele está apto {para o cargo}.',a:'cadj',e:'«apto» seleciona «para…».'},
+{q:'Em «Choveu muito durante a noite», o sujeito é:',o:['nulo expletivo','nulo subentendido','nulo indeterminado','«muito»'],a:0,fn:'suj',e:'«Chover» é um verbo impessoal: não pode ter sujeito. Nestes casos fala-se de sujeito nulo expletivo.'},
+{q:'Em «Fomos à praia no sábado», o sujeito é:',o:['nulo subentendido','nulo indeterminado','nulo expletivo','«à praia»'],a:0,fn:'suj',e:'A terminação «-mos» permite recuperar o sujeito: nós.'},
+{q:'Em «Dizem que o inverno vai ser frio», o sujeito de «dizem» é:',o:['nulo indeterminado','nulo subentendido','nulo expletivo','«o inverno»'],a:0,fn:'suj',e:'Não se sabe nem interessa quem diz: sujeito nulo indeterminado.'},
+{q:'Qual das frases tem um complemento oblíquo?',o:['Vivo em Lisboa.','Estudo em Lisboa.','Encontrei-te em Lisboa.','Trabalhei em Lisboa.'],a:0,fn:'cobl',e:'«Viver» (com o sentido de morar) exige um lugar. Nas outras frases, «em Lisboa» pode ser retirado: é modificador do grupo verbal.'},
+{q:'Qual é o teste mais seguro para confirmar um complemento indireto?',o:['Substituir por lhe/lhes','Ver se começa por «a»','Perguntar «Onde?»','Passar a frase para a passiva'],a:0,fn:'ci',e:'Muitos constituintes começam por «a» sem serem indiretos («Fui a Sintra»). A substituição por lhe/lhes é o teste decisivo.'},
+{q:'Substituindo o predicativo em «A Ana está cansada» por um pronome, obtém-se:',o:['A Ana está-o.','A Ana está-a.','A Ana está-lhe.','A Ana está nela.'],a:0,fn:'ps',e:'O predicativo do sujeito substitui-se pelo pronome invariável «o», mesmo com sujeito feminino.'},
+{q:'Em qual das frases TODOS os alunos foram à visita?',o:['Os alunos, que tinham autorização, foram à visita.','Os alunos que tinham autorização foram à visita.'],a:0,fn:'mna',e:'Com vírgulas, a oração é explicativa (modificador apositivo): todos tinham autorização e todos foram. Sem vírgulas, é restritiva: só foram os que tinham autorização.'},
+{q:'«O bolo foi feito pela avó.» Na frase ativa, «a avó» passa a ser:',o:['sujeito','complemento direto','complemento indireto','modificador do grupo verbal'],a:0,fn:'cag',e:'Ativa: «A avó fez o bolo». O agente da passiva corresponde ao sujeito da ativa.'},
+{q:'Em «Há poucos bilhetes», «poucos bilhetes» é:',o:['complemento direto','sujeito','predicativo do sujeito','complemento oblíquo'],a:0,fn:'cd',e:'«Há-os.» O verbo «haver» (existir) é impessoal e não concorda: «há poucos bilhetes», nunca «hão».'}
+];
+const CONF={suj:['cd','voc','ps','mna'],pred:['suj','cd','mgv'],voc:['suj','mna','modf'],modf:['mgv','voc','cobl','mna'],cd:['suj','ci','ps','pcd','cobl'],ci:['cobl','cd','cag','mgv'],cobl:['ci','mgv','cd','cag'],cag:['mgv','cobl','ci','suj'],ps:['cd','pcd','mnr','cadj'],pcd:['ps','cd','mnr','mgv'],mgv:['cobl','modf','ci','cag'],mnr:['mna','cn','ps','mgv'],mna:['mnr','voc','suj','cn'],cn:['mnr','cobl','cadj','cd'],cadj:['cn','cobl','ps','mnr']};
+Q.forEach((q,i)=>{q.id=i;if(!q.q)q.fn=q.a});
+
+/* Frases para análise: [texto, função] — null = verbo */
+const AN=[
+[['O professor','suj'],['explicou',null],['a matéria','cd'],['aos alunos','ci'],['com paciência.','mgv']],
+[['Infelizmente,','modf'],['o comboio','suj'],['partiu',null],['sem os passageiros.','mgv']],
+[['Rita,','voc'],['a tua mãe','suj'],['deu',null],['-te','ci'],['um presente.','cd']],
+[['A Joana','suj'],['está',null],['muito feliz','ps'],['hoje.','mgv']],
+[['A muralha','suj'],['foi construída',null],['pelos romanos.','cag']],
+[['Os meus primos','suj'],['vivem',null],['em Coimbra','cobl'],['há dez anos.','mgv']],
+[['Os eleitores','suj'],['escolheram',null],['a Marta','cd'],['presidente da associação.','pcd']],
+[['Sinceramente,','modf'],['eu','suj'],['gosto',null],['de filmes de comédia.','cobl']],
+[['A avó','suj'],['pôs',null],['as flores','cd'],['na jarra','cobl'],['com cuidado.','mgv']],
+[['Os alunos','suj'],['entregaram',null],['os trabalhos','cd'],['à professora','ci'],['na sexta-feira.','mgv']],
+[['O Miguel','suj'],['parece',null],['cansado','ps'],['depois do jogo.','mgv']],
+[['Felizmente,','modf'],['os bombeiros','suj'],['apagaram',null],['o incêndio','cd'],['rapidamente.','mgv']],
+[['Mãe,','voc'],['o Pedro','suj'],['telefonou',null],['ao avô.','ci']],
+[['O golo','suj'],['foi marcado',null],['pelo capitão','cag'],['no último minuto.','mgv']]
+];
+const ANF=['suj','voc','modf','cd','ci','cobl','cag','ps','pcd','mgv'];
+
+/* Armazenamento local (opcional) */
+const KEY='fs3c_v1';let S={st:{},err:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rec=(fn,ok,qid)=>{const o=S.st[fn]||(S.st[fn]={ok:0,n:0});o.n++;if(ok)o.ok++;if(qid!=null){S.err=S.err.filter(x=>x!==qid);if(!ok)S.err.push(qid)}save()};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+
+/* Início: níveis */
+$('levels').innerHTML=Object.keys(LV).map(l=>`<div class="lv"><h3>${LV[l]}</h3><ul>${F.filter(f=>f.lv===l).map(f=>`<li><a href="#aprender" data-go="${f.id}">${f.n}</a></li>`).join('')}</ul></div>`).join('');
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-go]');if(a){cur=a.dataset.go;}});
+
+/* Aprender */
+let cur='suj';
+const renderSide=()=>{$('side').innerHTML=Object.keys(LV).map(l=>`<h4>${LV[l]}</h4>`+F.filter(f=>f.lv===l).map(f=>`<button style="--c:${C[f.id]}" aria-pressed="${f.id===cur}" data-fn="${f.id}">${f.n}</button>`).join('')).join('')};
+const renderCard=()=>{const f=FM[cur],c=C[f.id];
+$('card').innerHTML=`<div class="card" style="--c:${c}"><div class="tags"><span class="tag">${LV[f.lv]}</span><span class="tag">${YR[f.y]}</span></div>
+<h2>${f.n}</h2><p class="def">${f.d}</p>
+<h3>Como identificar</h3><ol>${f.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+<h3>Exemplos</h3><div class="exs">${f.e.map(x=>`<div class="ex">${hl(x,c)}</div>`).join('')}</div>
+<h3>Atenção</h3>${f.k.map(x=>`<div class="trap">${esc(x)}</div>`).join('')}
+<div class="row">${Q.some(q=>q.fn===f.id)?`<button class="pri" data-train="${f.id}">Treinar esta função</button>`:''}</div></div>`};
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;cur=b.dataset.fn;renderSide();renderCard();$('card').scrollIntoView({block:'start',behavior:'smooth'})});
+$('card').addEventListener('click',e=>{const b=e.target.closest('[data-train]');if(!b)return;$('fFn').value=b.dataset.train;$('fYear').value='all';location.hash='treinar';newRound()});
+
+/* Treinar */
+$('fYear').innerHTML='<option value="all">Todos</option>'+Object.entries(YR).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('fFn').innerHTML='<option value="all">Todas</option>'+F.filter(f=>Q.some(q=>q.fn===f.id)).map(f=>`<option value="${f.id}">${f.n}</option>`).join('');
+let R=null;
+const pool=()=>{const y=$('fYear').value,fn=$('fFn').value;return Q.filter(q=>(fn==='all'||q.fn===fn)&&(y==='all'||FM[q.fn].y===y))};
+const mkOpts=q=>{if(q.q)return q.o.map((t,i)=>({t,ok:i===q.a}));const d=shuf(CONF[q.a]).slice(0,3);return shuf([q.a,...d]).map(id=>({t:FM[id].n,ok:id===q.a}))};
+function newRound(list){const p=list||pool();if(!p.length){$('quiz').innerHTML='<div class="qbox"><p>Não há exercícios com estes filtros. Escolhe outra combinação.</p></div>';return}
+R={qs:shuf(p).slice(0,10),i:0,ok:0,done:false};R.qs.forEach(q=>q.opts=mkOpts(q));showQ()}
+function showQ(){const q=R.qs[R.i],c=C[q.fn];
+$('quiz').innerHTML=`<div class="qbox"><div class="qhead"><span>Pergunta ${R.i+1} de ${R.qs.length}</span><span>${R.ok} certa(s)</span></div><div class="meter"><i style="width:${R.i/R.qs.length*100}%"></i></div>
+<p class="qs">${q.q?esc(q.q):hl(q.s,c)}</p>${q.q?'':'<p class="muted small" style="margin-top:-8px">Qual é a função do constituinte sublinhado?</p>'}
+<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${esc(o.t)}</button>`).join('')}</div><div id="fb"></div></div>`}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-o]');
+if(b&&R&&!R.done){const q=R.qs[R.i],o=q.opts[+b.dataset.o];R.done=true;if(o.ok)R.ok++;rec(q.fn,o.ok,q.id);
+$('quiz').querySelectorAll('[data-o]').forEach((x,i)=>{x.disabled=true;if(q.opts[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+const right=q.opts.find(x=>x.ok).t;
+$('fb').innerHTML=`<div class="fb"><strong style="color:${o.ok?'var(--ok)':'var(--bad)'}">${o.ok?'Certo!':'Ainda não. Resposta: '+esc(right)}</strong>${esc(q.e)}</div><div class="row"><button class="pri" id="next">${R.i+1<R.qs.length?'Próxima':'Ver resultado'}</button>${q.q?'':`<button data-see="${q.fn}">Rever a ficha</button>`}</div>`;
+$('next').focus();return}
+if(e.target.id==='next'){R.i++;R.done=false;if(R.i<R.qs.length)showQ();else endRound();return}
+const s=e.target.closest('[data-see]');if(s){cur=s.dataset.see;location.hash='aprender'}
+if(e.target.id==='again')newRound()});
+function endRound(){const n=R.qs.length,p=Math.round(R.ok/n*100);
+$('quiz').innerHTML=`<div class="qbox"><p class="muted">Resultado da ronda</p><div class="big">${R.ok}/${n}</div><p>${p>=90?'Excelente domínio.':p>=70?'Bom trabalho. Revê as explicações das que falhaste.':'Vale a pena rever as fichas e tentar de novo.'}</p><div class="row"><button class="pri" id="again">Outra ronda</button><a href="#progresso" style="padding:10px 16px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none">Ver progresso</a></div></div>`}
+$('start').addEventListener('click',()=>newRound());
+$('revErr').addEventListener('click',()=>{const l=Q.filter(q=>S.err.includes(q.id));if(!l.length){$('quiz').innerHTML='<div class="qbox"><p>Não tens erros por rever. Faz uma ronda primeiro.</p></div>';return}newRound(l)});
+
+/* Analisar */
+let ai=0;
+function showAn(){const s=AN[ai];
+$('anBox').innerHTML=`<div class="qhead"><span>Frase ${ai+1} de ${AN.length}</span></div><div class="sent">${s.map(([t,f],i)=>f?`<div class="cons" data-i="${i}" style="--c:var(--line)"><b>${esc(t)}</b><select aria-label="Função de ${esc(t)}"><option value="">função…</option>${ANF.map(id=>`<option value="${id}">${FM[id].n}</option>`).join('')}</select><span class="sol"></span></div>`:`<div class="cons fixed"><b>${esc(t)}</b><small style="color:#7a8394">verbo</small></div>`).join('')}</div>
+<div class="row"><button class="pri" id="chk">Verificar</button><button id="anPrev">Anterior</button><button id="anNext">Seguinte</button></div><p id="anMsg" class="note"></p>`}
+$('anBox').addEventListener('click',e=>{
+if(e.target.id==='anNext'){ai=(ai+1)%AN.length;showAn()}
+if(e.target.id==='anPrev'){ai=(ai-1+AN.length)%AN.length;showAn()}
+if(e.target.id==='chk'){const s=AN[ai];let ok=0,tot=0,miss=0;
+$('anBox').querySelectorAll('.cons[data-i]').forEach(el=>{const f=s[+el.dataset.i][1],v=el.querySelector('select').value;tot++;el.classList.remove('ok','no');if(!v){miss++;return}const good=v===f;if(good)ok++;rec(f,good,null);el.classList.add(good?'ok':'no');el.querySelector('.sol').textContent=good?'certo':'é '+FM[f].n.toLowerCase()});
+$('anMsg').textContent=miss?`Faltam ${miss} constituinte(s) por classificar.`:`${ok} de ${tot} certos.${ok===tot?' Frase bem analisada!':' Abre a ficha da função que falhaste em «Aprender».'}`}});
+
+/* Progresso */
+function showProg(){const rows=F.filter(f=>S.st[f.id]);const tot=rows.reduce((a,f)=>a+S.st[f.id].n,0),ok=rows.reduce((a,f)=>a+S.st[f.id].ok,0);
+$('pSum').textContent=tot?`${ok} respostas certas em ${tot} (${Math.round(ok/tot*100)}%). Guardado apenas neste dispositivo.`:'Ainda não há respostas registadas. O progresso fica guardado apenas neste dispositivo.';
+$('stats').innerHTML=rows.map(f=>{const o=S.st[f.id],p=Math.round(o.ok/o.n*100);return`<div class="st" style="--c:${C[f.id]}"><span>${f.n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${o.ok}/${o.n} · ${p}%</span></div>`}).join('')}
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S={st:{},err:[]};save();showProg();b.textContent='Apagar progresso';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Tens a certeza? Carrega outra vez'}});
+
+/* Rotas */
+const V=['inicio','aprender','treinar','analisar','progresso','instalar'];
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:'inicio';
+V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(v==='aprender'){renderSide();renderCard()}
+if(v==='treinar'&&!R)newRound();
+if(v==='analisar')showAn();
+if(v==='progresso')showProg();
+window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
