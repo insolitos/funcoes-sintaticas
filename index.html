@@ -135,12 +135,13 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 </style>
 <section class="view" id="v-treinar"><div class="band"><div class="wrap">
   <h2>Treinar</h2>
-  <p class="muted" style="max-width:64ch;margin:0">Identifica a função do constituinte sublinhado. Cada ronda tem 10 perguntas; depois de responder, lê sempre a explicação.</p>
+  <p class="muted" style="max-width:64ch;margin:0">Identifica a função do constituinte sublinhado. Cada ronda tem 10 perguntas sorteadas entre os exercícios do filtro escolhido; depois de responder, lê sempre a explicação.</p>
   <div class="filters">
     <label>Ano / nível<select id="fYear"></select></label>
     <label>Função<select id="fFn"></select></label>
     <button class="pri" id="start">Nova ronda</button>
     <button id="revErr">Rever os meus erros</button>
+    <span class="muted small" id="fCount" aria-live="polite"></span>
   </div>
   <div id="quiz"></div>
 </div></div></section>
@@ -192,7 +193,6 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 
 <footer class="band foot"><div class="wrap">
   Terminologia: <a href="https://area.dge.mec.pt/GramaTICa/DT_2008.pdf">Dicionário Terminológico</a> (DGE, 2008). Progressão: Aprendizagens Essenciais de Português, 7.º, 8.º e 9.º anos (DGE, março de 2026). Os exemplos foram escolhidos para evitar casos em que as gramáticas divergem.
-  <p><a href="https://jfborges.com/2026/12/10/funcoes-sintaticas-uma-app-para-desmontar-a-frase-app/">TIC, Educação e WEB</a></p>
 </div></footer>
 
 <script>
@@ -287,11 +287,112 @@ const Q=[
 {q:'Qual das frases tem um complemento oblíquo?',o:['Vivo em Lisboa.','Estudo em Lisboa.','Encontrei-te em Lisboa.','Trabalhei em Lisboa.'],a:0,fn:'cobl',e:'«Viver» (com o sentido de morar) exige um lugar. Nas outras frases, «em Lisboa» pode ser retirado: é modificador do grupo verbal.'},
 {q:'Qual é o teste mais seguro para confirmar um complemento indireto?',o:['Substituir por lhe/lhes','Ver se começa por «a»','Perguntar «Onde?»','Passar a frase para a passiva'],a:0,fn:'ci',e:'Muitos constituintes começam por «a» sem serem indiretos («Fui a Sintra»). A substituição por lhe/lhes é o teste decisivo.'},
 {q:'Substituindo o predicativo em «A Ana está cansada» por um pronome, obtém-se:',o:['A Ana está-o.','A Ana está-a.','A Ana está-lhe.','A Ana está nela.'],a:0,fn:'ps',e:'O predicativo do sujeito substitui-se pelo pronome invariável «o», mesmo com sujeito feminino.'},
-{q:'Em qual das frases TODOS os alunos foram à visita?',o:['Os alunos, que tinham autorização, foram à visita.','Os alunos que tinham autorização foram à visita.'],a:0,fn:'mna',e:'Com vírgulas, a oração é explicativa (modificador apositivo): todos tinham autorização e todos foram. Sem vírgulas, é restritiva: só foram os que tinham autorização.'},
+{q:'Em qual das frases se afirma que TODOS os alunos tinham autorização?',o:['Os alunos, que tinham autorização, foram à visita.','Os alunos que tinham autorização foram à visita.'],a:0,fn:'mna',e:'Com vírgulas, a oração é explicativa (modificador apositivo): todos tinham autorização. Sem vírgulas, é restritiva: distingue, entre os alunos, os que tinham autorização.'},
 {q:'«O bolo foi feito pela avó.» Na frase ativa, «a avó» passa a ser:',o:['sujeito','complemento direto','complemento indireto','modificador do grupo verbal'],a:0,fn:'cag',e:'Ativa: «A avó fez o bolo». O agente da passiva corresponde ao sujeito da ativa.'},
-{q:'Em «Há poucos bilhetes», «poucos bilhetes» é:',o:['complemento direto','sujeito','predicativo do sujeito','complemento oblíquo'],a:0,fn:'cd',e:'«Há-os.» O verbo «haver» (existir) é impessoal e não concorda: «há poucos bilhetes», nunca «hão».'}
+{q:'Em «Há poucos bilhetes», «poucos bilhetes» é:',o:['complemento direto','sujeito','predicativo do sujeito','complemento oblíquo'],a:0,fn:'cd',e:'«Há-os.» O verbo «haver» (existir) é impessoal e não concorda: «há poucos bilhetes», nunca «hão».'},
+/* Sujeito */
+{s:'{A professora de Português} pediu um resumo.',a:'suj',e:'«Ela pediu um resumo.» O verbo concorda com este grupo nominal.'},
+{s:'Ainda não começou {o concerto}.',a:'suj',e:'Sujeito depois do verbo: «O concerto ainda não começou» / «Os concertos ainda não começaram».'},
+{s:'{Quem} partiu a janela?',a:'suj',e:'O pronome interrogativo «quem» é o sujeito: a resposta («O Rui partiu a janela») ocupa a mesma posição.'},
+{q:'Em «Vendem-se bicicletas usadas», «bicicletas usadas» é:',o:['sujeito','complemento direto','predicativo do sujeito','complemento oblíquo'],a:0,fn:'suj',e:'Com o «se» passivo, o verbo concorda com o constituinte: «Vende-se uma bicicleta» / «Vendem-se bicicletas». Por isso é sujeito.'},
+/* Predicado */
+{s:'Os meus avós {vivem no Alentejo}.',a:'pred',e:'O predicado é o grupo verbal: o verbo «vivem» e o complemento «no Alentejo».'},
+{s:'A Inês {leu o livro num só dia}.',a:'pred',e:'Inclui o verbo, o complemento direto («o livro») e o modificador do grupo verbal («num só dia»).'},
+{s:'O professor {explicou a matéria aos alunos}.',a:'pred',e:'Tudo o que não é sujeito: verbo, complemento direto e complemento indireto.'},
+{s:'Infelizmente, o jogo {foi adiado}.',a:'pred',e:'«Infelizmente» é modificador de frase e fica fora do predicado.'},
+{s:'Tiago, {fecha a janela}.',a:'pred',e:'«Tiago» é vocativo e não pertence ao predicado. O sujeito é nulo subentendido (tu).'},
+{s:'As andorinhas {voltaram na primavera}.',a:'pred',e:'Grupo verbal formado pelo verbo «voltaram» e pelo modificador «na primavera».'},
+{s:'{Choveu durante toda a noite}.',a:'pred',e:'Com um verbo impessoal, a frase inteira é o predicado: o sujeito é nulo expletivo.'},
+{s:'A Ana {está cansada}.',a:'pred',e:'Verbo copulativo e predicativo do sujeito formam o predicado.'},
+{s:'O bolo {foi feito pela avó}.',a:'pred',e:'Na passiva, o predicado inclui o verbo («foi feito») e o complemento agente da passiva.'},
+{s:'Os alunos {gostaram muito da visita de estudo}.',a:'pred',e:'Inclui o verbo, o modificador «muito» e o complemento oblíquo «da visita de estudo».'},
+/* Vocativo */
+{s:'{Senhor diretor}, a reunião vai começar.',a:'voc',e:'Chama o interlocutor e está separado por vírgula; o sujeito é «a reunião».'},
+{s:'Onde puseste a mochila, {Rui}?',a:'voc',e:'Interpela a pessoa a quem se pergunta; o sujeito de «puseste» é nulo subentendido (tu).'},
+{s:'Muito obrigada, {meus amigos}, pela vossa ajuda.',a:'voc',e:'Entre vírgulas, identifica as pessoas a quem se fala.'},
+{s:'{Avó}, conta-me uma história!',a:'voc',e:'Chamamento do interlocutor, seguido de vírgula.'},
+{s:'Não faças barulho, {Mariana}.',a:'voc',e:'Vocativo no fim da frase, depois de vírgula.'},
+{s:'{Caros alunos}, o teste é amanhã.',a:'voc',e:'Interpela os destinatários; o sujeito de «é» é «o teste».'},
+{q:'Em «Mãe, o Pedro telefonou ao avô», qual é o vocativo?',o:['«Mãe»','«o Pedro»','«ao avô»','Não há vocativo.'],a:0,fn:'voc',e:'«Mãe» chama o interlocutor. «O Pedro» é sujeito e «ao avô» é complemento indireto.'},
+{q:'Qual destas frases tem vocativo?',o:['Ana, chegaste cedo!','A Ana chegou cedo.','A Ana, a minha vizinha, chegou cedo.','Chegou cedo a Ana.'],a:0,fn:'voc',e:'Só na primeira se fala com a Ana (verbo na 2.ª pessoa). Na terceira, «a minha vizinha» é modificador apositivo do nome.'},
+/* Modificador de frase */
+{s:'{Provavelmente}, o museu está fechado à segunda-feira.',a:'modf',e:'Exprime o grau de certeza do falante sobre toda a afirmação.'},
+{s:'{Curiosamente}, ninguém reparou no erro.',a:'modf',e:'Comentário do falante sobre o facto descrito na frase.'},
+{s:'{Francamente}, esperava mais deste filme.',a:'modf',e:'Indica a atitude de quem fala; isolado por vírgula.'},
+{s:'{Obviamente}, a resposta está certa.',a:'modf',e:'Avalia toda a afirmação: «É óbvio que a resposta está certa».'},
+{s:'O avião aterrou, {felizmente}, sem problemas.',a:'modf',e:'Mesmo no meio da frase, entre vírgulas, avalia a situação descrita.'},
+{s:'{Lamentavelmente}, a biblioteca fechou mais cedo.',a:'modf',e:'«É lamentável que a biblioteca tenha fechado mais cedo.»'},
+{q:'Em qual das frases «claramente» é modificador de frase?',o:['Claramente, a equipa merecia ganhar.','A professora explicou claramente o exercício.','Ele fala claramente.'],a:0,fn:'modf',e:'Na primeira, exprime a opinião do falante sobre toda a frase. Nas outras, indica o modo de explicar ou de falar: modificador do grupo verbal.'},
+/* Complemento direto */
+{s:'Os bombeiros salvaram {o gato}.',a:'cd',e:'«Os bombeiros salvaram-no.» Na passiva: «O gato foi salvo pelos bombeiros».'},
+{s:'A turma visitou {o Mosteiro dos Jerónimos}.',a:'cd',e:'«A turma visitou-o.»'},
+{s:'Vi-{te} ontem na praia.',a:'cd',e:'«te» pode ser CD ou CI; aqui é CD, porque «ver» seleciona complemento direto. Na 3.ª pessoa: «Vi-o».'},
+{s:'Sabemos {que o teste é difícil}.',a:'cd',e:'Oração com função de complemento direto: «Sabemo-lo».'},
+/* Complemento indireto */
+{s:'O avô contou uma história {aos netos}.',a:'ci',e:'«O avô contou-lhes uma história.»'},
+{s:'Pedi ajuda {à bibliotecária}.',a:'ci',e:'«Pedi-lhe ajuda.»'},
+{s:'Esse casaco já não serve {ao Rui}.',a:'ci',e:'«Esse casaco já não lhe serve.»'},
+{s:'A Sofia escreveu uma carta {à avó}.',a:'ci',e:'«A Sofia escreveu-lhe uma carta.» Indica o destinatário.'},
+/* Complemento oblíquo */
+{s:'O Martim pensa {nas férias} todos os dias.',a:'cobl',e:'«Pensar» seleciona «em»: «pensa nelas», nunca «*pensa-lhes».'},
+{s:'A visita de estudo depende {do tempo}.',a:'cobl',e:'«Depender» exige a preposição «de»: «*A visita depende» fica incompleto.'},
+/* Agente da passiva */
+{s:'O quadro foi pintado {por uma artista local}.',a:'cag',e:'Na ativa: «Uma artista local pintou o quadro».'},
+{s:'Os vencedores serão anunciados {pelo júri}.',a:'cag',e:'Na ativa: «O júri anunciará os vencedores».'},
+{s:'Esta lenda é contada {pelos mais velhos da aldeia}.',a:'cag',e:'Na ativa: «Os mais velhos da aldeia contam esta lenda».'},
+{s:'O incêndio foi apagado {pelos bombeiros}.',a:'cag',e:'Na ativa: «Os bombeiros apagaram o incêndio».'},
+{s:'Os Lusíadas foram escritos {por Luís de Camões}.',a:'cag',e:'Na ativa: «Luís de Camões escreveu Os Lusíadas».'},
+{s:'O rato foi apanhado {pelo gato}.',a:'cag',e:'Na ativa: «O gato apanhou o rato».'},
+{q:'Qual das frases tem complemento agente da passiva?',o:['O jogo foi visto por milhares de pessoas.','O jogo foi adiado por causa da chuva.','Troquei o livro por outro.','Passei pela biblioteca.'],a:0,fn:'cag',e:'Só na primeira há uma passiva com quem pratica a ação: «Milhares de pessoas viram o jogo». Na segunda, «por causa da chuva» indica a causa; as outras duas não são passivas.'},
+{s:'A escola foi inaugurada {em 1975}.',a:'mgv',e:'A frase é passiva, mas este constituinte indica o tempo, não quem pratica a ação.'},
+/* Predicativo do sujeito */
+{s:'O dia está {chuvoso}.',a:'ps',e:'Verbo copulativo «estar»; «O dia está-o».'},
+{s:'A sala continuou {vazia}.',a:'ps',e:'«Continuar» é copulativo; «vazia» concorda com «a sala».'},
+{s:'A Marta anda {preocupada com os testes}.',a:'ps',e:'«Andar» com o sentido de «estar» é copulativo. O predicativo é todo o grupo adjetival; dentro dele, «com os testes» é complemento do adjetivo.'},
+{s:'A Leonor é {a delegada de turma}.',a:'ps',e:'Com o verbo copulativo «ser», identifica o sujeito.'},
+/* Predicativo do complemento direto */
+{s:'O júri considerou o conto {original}.',a:'pcd',e:'«O júri considerou-o original» ≈ «considerou que o conto era original».'},
+{s:'Nomearam o Duarte {capitão da equipa}.',a:'pcd',e:'«Nomearam-no capitão da equipa»: o CD é «o Duarte».'},
+{s:'Acho este livro {fascinante}.',a:'pcd',e:'«Acho-o fascinante» ≈ «acho que este livro é fascinante».'},
+{s:'O treino deixou os atletas {exaustos}.',a:'pcd',e:'«Deixou-os exaustos»: concorda com o CD.'},
+{s:'A professora julgou a resposta {incompleta}.',a:'pcd',e:'«Julgou-a incompleta» ≈ «julgou que a resposta estava incompleta».'},
+{s:'A turma escolheu o Pedro {representante}.',a:'pcd',e:'«Escolheu-o representante»: atribui uma função ao CD.'},
+{s:'O sol tornou a água {morna}.',a:'pcd',e:'«Tornou-a morna»: indica o estado a que o CD chega.'},
+/* Modificador do grupo verbal */
+{s:'Os alunos foram ao museu {com a professora}.',a:'mgv',e:'Indica a companhia e não é exigido pelo verbo.'},
+{s:'Saímos cedo {para apanhar o comboio}.',a:'mgv',e:'Oração que indica a finalidade; pode ser retirada.'},
+{s:'Li o livro {no comboio}.',a:'mgv',e:'«Ler» não exige lugar: «Li o livro» é completa.'},
+/* Modificador do nome restritivo */
+{s:'Os alunos {do 8.º B} foram à visita.',a:'mnr',e:'Restringe «os alunos» a uma turma; sem vírgulas.'},
+{s:'Comprei um caderno {quadriculado}.',a:'mnr',e:'Adjetivo que restringe o tipo de caderno.'},
+{s:'O livro {que me emprestaste} é ótimo.',a:'mnr',e:'Oração relativa restritiva: identifica de que livro se trata.'},
+{s:'Gosto de chá {de limão}.',a:'mnr',e:'Restringe o tipo de chá; «chá» não exige complemento.'},
+{s:'A casa {onde nasci} já não existe.',a:'mnr',e:'Oração relativa restritiva, sem vírgulas.'},
+{s:'Encontrei um gato {preto} no jardim.',a:'mnr',e:'Adjetivo que restringe a referência de «gato».'},
+/* Modificador do nome apositivo */
+{s:'O Tejo, {que nasce em Espanha}, desagua em Lisboa.',a:'mna',e:'Oração relativa explicativa entre vírgulas.'},
+{s:'A minha irmã, {que adora ler}, passa horas na biblioteca.',a:'mna',e:'Acrescenta informação sobre «a minha irmã» sem a restringir.'},
+{s:'Fernando Pessoa, {poeta português}, criou vários heterónimos.',a:'mna',e:'Grupo nominal entre vírgulas que caracteriza o nome.'},
+{s:'O meu cão, {um labrador castanho}, adora nadar.',a:'mna',e:'Informação adicional, entre vírgulas.'},
+{s:'Os alunos, {que tinham autorização}, foram à visita.',a:'mna',e:'Com vírgulas, a relativa é explicativa: todos os alunos tinham autorização.'},
+{s:'O Porto, {cidade onde nasceu o meu pai}, fica no Norte.',a:'mna',e:'Grupo nominal apositivo entre vírgulas.'},
+/* Complemento do nome */
+{s:'A destruição {da floresta} preocupa os cientistas.',a:'cn',e:'«destruição» ← «destruir a floresta»: o nome seleciona este complemento.'},
+{s:'A leitura {deste livro} é obrigatória.',a:'cn',e:'«leitura» ← «ler este livro».'},
+{s:'A defesa {do ambiente} é responsabilidade de todos.',a:'cn',e:'«defesa» ← «defender o ambiente».'},
+{s:'O desejo {de vencer} motivou a equipa.',a:'cn',e:'«desejo» pede um complemento: desejo de quê?'},
+{s:'A chegada {dos turistas} animou a vila.',a:'cn',e:'«chegada» ← «os turistas chegaram».'},
+{s:'A descoberta {da penicilina} salvou milhões de vidas.',a:'cn',e:'«descoberta» ← «descobrir a penicilina».'},
+{q:'Em qual das expressões o constituinte começado por «de» é complemento do nome?',o:['a reconstrução da cidade','uma casa de pedra','um copo de vidro','uma camisola de lã'],a:0,fn:'cn',e:'«reconstrução» ← «reconstruir a cidade». Nas outras, «de…» indica o material e é modificador restritivo do nome.'},
+/* Complemento do adjetivo */
+{s:'O Rui é parecido {com o pai}.',a:'cadj',e:'«parecido» seleciona «com…».'},
+{s:'Os alunos estão ansiosos {pelas férias}.',a:'cadj',e:'«ansioso» seleciona «por…».'},
+{s:'Ela está consciente {do problema}.',a:'cadj',e:'«consciente» seleciona «de…».'},
+{s:'Este rio é rico {em peixe}.',a:'cadj',e:'«rico» seleciona «em…».'},
+{s:'A Marta está desejosa {de ver o filme}.',a:'cadj',e:'«desejoso» seleciona «de…».'},
+{s:'A sala estava repleta {de alunos}.',a:'cadj',e:'«repleto» seleciona «de…».'}
 ];
-const CONF={suj:['cd','voc','ps','mna'],pred:['suj','cd','mgv'],voc:['suj','mna','modf'],modf:['mgv','voc','cobl','mna'],cd:['suj','ci','ps','pcd','cobl'],ci:['cobl','cd','cag','mgv'],cobl:['ci','mgv','cd','cag'],cag:['mgv','cobl','ci','suj'],ps:['cd','pcd','mnr','cadj'],pcd:['ps','cd','mnr','mgv'],mgv:['cobl','modf','ci','cag'],mnr:['mna','cn','ps','mgv'],mna:['mnr','voc','suj','cn'],cn:['mnr','cobl','cadj','cd'],cadj:['cn','cobl','ps','mnr']};
+const CONF={suj:['cd','voc','ps','mna'],pred:['suj','cd','mgv','ps'],voc:['suj','mna','modf'],modf:['mgv','voc','cobl','mna'],cd:['suj','ci','ps','pcd','cobl'],ci:['cobl','cd','cag','mgv'],cobl:['ci','mgv','cd','cag'],cag:['mgv','cobl','ci','suj'],ps:['cd','pcd','mnr','cadj'],pcd:['ps','cd','mnr','mgv'],mgv:['cobl','modf','ci','cag'],mnr:['mna','cn','ps','mgv'],mna:['mnr','voc','suj','cn'],cn:['mnr','cobl','cadj','cd'],cadj:['cn','cobl','ps','mnr']};
 Q.forEach((q,i)=>{q.id=i;if(!q.q)q.fn=q.a});
 
 /* Frases para análise: [texto, função] — null = verbo */
@@ -343,8 +444,10 @@ $('fYear').innerHTML='<option value="all">Todos</option>'+Object.entries(YR).map
 $('fFn').innerHTML='<option value="all">Todas</option>'+F.filter(f=>Q.some(q=>q.fn===f.id)).map(f=>`<option value="${f.id}">${f.n}</option>`).join('');
 let R=null;
 const pool=()=>{const y=$('fYear').value,fn=$('fFn').value;return Q.filter(q=>(fn==='all'||q.fn===fn)&&(y==='all'||FM[q.fn].y===y))};
+const upCount=()=>{const n=pool().length;$('fCount').textContent=n?`${n} exercícios disponíveis${n<10?` (a ronda terá ${n})`:''}`:'Sem exercícios para esta combinação'};
+['fYear','fFn'].forEach(id=>$(id).addEventListener('change',upCount));
 const mkOpts=q=>{if(q.q)return q.o.map((t,i)=>({t,ok:i===q.a}));const d=shuf(CONF[q.a]).slice(0,3);return shuf([q.a,...d]).map(id=>({t:FM[id].n,ok:id===q.a}))};
-function newRound(list){const p=list||pool();if(!p.length){$('quiz').innerHTML='<div class="qbox"><p>Não há exercícios com estes filtros. Escolhe outra combinação.</p></div>';return}
+function newRound(list){upCount();const p=list||pool();if(!p.length){$('quiz').innerHTML='<div class="qbox"><p>Não há exercícios com estes filtros. Escolhe outra combinação.</p></div>';return}
 R={qs:shuf(p).slice(0,10),i:0,ok:0,done:false};R.qs.forEach(q=>q.opts=mkOpts(q));showQ()}
 function showQ(){const q=R.qs[R.i],c=C[q.fn];
 $('quiz').innerHTML=`<div class="qbox"><div class="qhead"><span>Pergunta ${R.i+1} de ${R.qs.length}</span><span>${R.ok} certa(s)</span></div><div class="meter"><i style="width:${R.i/R.qs.length*100}%"></i></div>
